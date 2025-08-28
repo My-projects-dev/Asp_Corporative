@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Asp_Corporative.Models.CustomerReview>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_AdminLayout";
+}
+
+<h1>Siyahı</h1>
+
+<p>
+    <a asp-action="Create">İndi yarat</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Profession)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fullname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    <img src="/Uploads/CustomerImages/@item.Image" alt="@item.Fullname" height="100" width="100" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Profession)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fullname)
+            </td>
+            <td>
+                @(item.Status == 1 ? "Aktiv" : "Passiv")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Redaktə</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detallar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

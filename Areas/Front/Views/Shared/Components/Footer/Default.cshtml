@@ -1,0 +1,16 @@
+﻿@model IEnumerable<Service>
+
+<div class="col-md-4 item">
+    <div class="f-item link">
+        <h4>Services</h4>
+        <ul>
+            @foreach(var service in Model) {
+                <li>
+                    <a asp-controller="Service" asp-action="Detail" asp-route-slug="@service.Slug" asp-area="Front">
+                        @service.Title
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

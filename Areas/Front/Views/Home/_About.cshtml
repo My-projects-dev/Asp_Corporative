@@ -1,0 +1,59 @@
+﻿@using Asp_Corporative.Utilities
+@inject Helper Helper
+@model List<About>
+
+<!-- Start About -->
+<div class="about-area default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 thumb">
+                <img src="@(string.IsNullOrEmpty(Helper.Setting("About_img"))
+                             ? Url.Content("~/frontend/img/800x800.png")
+                             : Helper.Setting("About_img"))" alt="About">
+            </div>
+            <div class="col-md-8 tabs-items">
+                <div class="row">
+
+                    <div class="tab-navs col-md-4">
+                        <!-- Tab Nav -->
+                        <ul class="nav nav-pills">
+                            @for (int i = 0; i < Model.Count; i++)
+                            {
+                                var about = Model[i];
+                                <li class="@(i == 0 ? "active" : "")">
+                                    <a data-toggle="tab" href="#tab@(i + 1)" aria-expanded="true">
+                                        <img src="@Url.Content("~/Uploads/AboutIcons/" + about.Icon)" width="50" height="50"><br />
+                                        @about.IconTitle
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                        <!-- End Tab Nav -->
+                    </div>
+
+                    <div class="tab-content-box col-md-8">
+                        <!-- Start Tab Content -->
+                        <div class="tab-content tab-content-info">
+                            @for (int i = 0; i < Model.Count; i++)
+                            {
+                                var about = Model[i];
+                                <div id="tab@(i + 1)" class="tab-pane fade @(i == 0 ? "active in" : "")">
+                                    <div class="info title">
+                                        <h2>@about.Title</h2>
+                                        <p>@about.Description</p>
+                                        <a class="btn btn-theme border btn-md" href="@Url.Action("Detail", "About", new { id = about.Id, area="Front" })">
+                                            Read More
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <!-- End Tab Content -->
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End About -->

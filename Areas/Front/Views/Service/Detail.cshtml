@@ -1,0 +1,97 @@
+﻿@using Asp_Corporative.Utilities
+@model Asp_Corporative.ViewModel.ServiceDetailViewModel
+@inject Helper Helper
+
+@{
+    ViewData["Title"] = "Service Detail";
+    Layout = "~/Areas/Front/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Start Site Title -->
+<div class="site-title-area text-center shadow dark bg-fixed text-light"
+     style="background-image: url('@Url.Content("~/frontend/img/2440x1578.png")')">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Services Details</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Site Title -->
+<!-- Start Breadcrumb -->
+<div class="breadcrumb-area text-center bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="breadcrumb">
+                    <li>
+                        <a href="@Url.Action("Index", "Home", new { area = "Front" })">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="active">Service Detail</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Breadcrumb -->
+<!-- Start Services Single -->
+<div class="services-single-area default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="services-info col-md-8">
+                <img src="@Url.Content("~/Uploads/ServiceImages/" + Model?.Service?.Image)"
+                     alt="@Model?.Service?.Title ?? ''" style="max-height:500px" />
+                <h2>@Model?.Service?.Title</h2>
+                <p>@Html.Raw( Model?.Service?.Content)</p>
+                <a href="@Url.Content("~/Uploads/ServicePdfs/" + Model?.Service?.PdfFile)"
+                   class="btn btn-theme border btn-md">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </a>
+            </div>
+            <div class="sidebar col-md-4">
+                <!-- Single Item -->
+                <div class="sidebar-item link">
+                    <div class="title">
+                        <h4>Services</h4>
+                    </div>
+                    <ul>
+                        @for (int i = 0; i < Model?.Services?.Count; i++)
+                        {
+                            <li>
+                                <a href="@Url.Action("Detail", "Service", new { area = "Front", id = Model.Services[i].Id })">
+                                    @Model.Services[i].Title
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="sidebar-item address">
+                    <div class="title">
+                        <h4>Need Help?</h4>
+                    </div>
+                    <ul>
+                        <li>
+                            <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <span>@Helper.Setting("location")</span>
+                        </li>
+                        <li>
+                            <div class="icon"><i class="fas fa-phone"></i></div>
+                            <span>@Helper.Setting("phone")</span>
+                        </li>
+                        <li>
+                            <div class="icon"><i class="fas fa-envelope-open"></i></div>
+                            <span>@Helper.Setting("email")</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Single Item -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Services Single -->

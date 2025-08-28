@@ -1,0 +1,28 @@
+﻿@using Asp_Corporative.ViewModel
+@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Corporate Template";
+}
+
+<!-- Partial Views -->
+@await Html.PartialAsync("_Banner", Model.Sliders)
+@await Html.PartialAsync("_About", Model.Abouts)
+@await Html.PartialAsync("_Services", Model.Services)
+@await Html.PartialAsync("_Chart", Model.Chart)
+@await Html.PartialAsync("_OurGoal", Model.Goals)
+
+@await Html.PartialAsync("_Gallery", new HomeViewModel {
+Categories = Model.Categories,
+    Portfolios = Model.Portfolios
+})
+
+@await Html.PartialAsync("_Video", Model.Offer)
+@await Html.PartialAsync("_Team", Model.Teams)
+@await Html.PartialAsync("_Blog", Model.Blogs)
+
+<!-- Scripts -->
+@{
+    await Html.RenderPartialAsync("_HomeScripts");
+
+}

@@ -1,0 +1,81 @@
+﻿@model Asp_Corporative.Models.Service
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "_AdminLayout";
+}
+
+<h1>Redaktə et</h1>
+
+<h4>Xidmət</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group border border-primary">
+                <img src="/Uploads/ServiceImages/@Model.Image" alt="@Model.Title" class="mb-3 d-block w-100" />
+                <label asp-for="ServiceImage" class="control-label"></label>
+                <input asp-for="ServiceImage" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="ServiceImage" class="text-danger"></span>
+            </div>
+            <div class="form-group border border-primary">
+                <img src="/Uploads/ServiceLogos/@Model.Logo" alt="@Model.Title" class="mb-3 d-block w-100" />
+                <label asp-for="ServiceLogo" class="control-label"></label>
+                <input asp-for="ServiceLogo" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="ServiceLogo" class="text-danger"></span>
+            </div>
+            <div class="form-group border border-primary">
+                @if (Model.PdfFile != null)
+                {
+                    <iframe class="border border-primary mb-3 d-block w-100" src="/Uploads/ServicePdfs/@Model.PdfFile"
+                        height="300">
+                    </iframe>
+                }
+                <label asp-for="ServicePdfFile" class="control-label"></label>
+                <input asp-for="ServicePdfFile" type="file" accept=".pdf" class="form-control" />
+                <span asp-validation-for="ServicePdfFile" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Slug" class="control-label"></label>
+                <input asp-for="Slug" class="form-control" />
+                <span asp-validation-for="Slug" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Content" class="control-label"></label>
+                <textarea asp-for="Content" class="form-control" id="Content"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <div>
+                    <input type="radio" asp-for="Status" value="1" /> Aktiv
+                    <input type="radio" asp-for="Status" value="0" class="ml-2" /> Passiv
+                </div>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Dəyiş" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Siyahıya geri dön</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

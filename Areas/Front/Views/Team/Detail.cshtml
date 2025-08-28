@@ -1,0 +1,82 @@
+﻿@model Asp_Corporative.Models.Team
+
+@{
+    ViewData["Title"] = "Detail";
+    Layout = "~/Areas/Front/Views/Shared/_Layout.cshtml";
+}
+
+    <!-- Start Site Title
+    ============================================= -->
+    <div class="site-title-area text-center shadow dark bg-fixed text-light"
+     style="background-image: url('@Url.Content("~/frontend/img/2440x1578.png")');">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1>Team Member</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Site Title -->
+
+    <!-- Start Breadcrumb
+    ============================================= -->
+    <div class="breadcrumb-area text-center bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="breadcrumb">
+                    <li><a href="@Url.Action("Index", "Home", new { area = "Front" })"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="active">Team Member</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Breadcrumb -->
+
+    <!-- Start Team
+    ============================================= -->
+    <div class="team-single-area default-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="thumb">
+                    <img src="@Url.Content("~/Uploads/TeamImages/" + Model.Image)"
+                         alt="@Model.Name @Model.Surname" />
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="info">
+                    <h2>Hi, I'm @Model.Name @Model.Surname</h2>
+                    <span>@Model.Profession</span>
+                    <p>@Html.Raw( Model.About)</p>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tbody>
+                                <tr>
+                                    <td><i class="fas fa-envelope-open"></i> Email</td>
+                                    <td>@Model.Email</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-phone"></i> Phone</td>
+                                    <td>@Model.Phone</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-at"></i> PO Box</td>
+                                    <td>@Model.PoBox</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    <a href="@Url.Content("~/Uploads/TeamPdfs/" + Model.PdfFile)" class="btn btn-theme border btn-md">
+                        <i class="fas fa-file-pdf"></i> Download
+                            Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Team -->
+
+

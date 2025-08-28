@@ -1,0 +1,50 @@
+﻿@model List<Blog>
+
+<!-- Start Blog Area -->
+<div class="blog-area default-padding bottom-less">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="site-heading text-center">
+                    <h2>Latest News</h2>
+                    <span class="devider"></span>
+                    <p>
+                        While mirth large of on front. Ye he greater related adapted proceed entered an. Through it
+                        examine express promise no. Past add size game cold girl off how old
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="blog-items">
+                @foreach (var blog in Model)
+                {
+                    <!-- Single Item -->
+                    <div class="col-md-6 single-item">
+                        <div class="item">
+                            <div class="thumb">
+                                <a href="@Url.Action("Detail", "Blog", new { slug = blog.Slug })">
+                                    <img src="@Url.Content("~/Uploads/BlogImages/" + blog.Image)" alt="Thumb" height="300px">
+                                </a>
+                            </div>
+                            <div class="info">
+                                <div class="date">
+                                    <h4>@blog.CreatedAt?.ToString("dd MMM, yyyy")</h4>
+                                </div>
+                                <h4>
+                                    <a href="@Url.Action("Detail", "Blog", new { slug = blog.Slug })">
+                                        @blog.Title
+                                    </a>
+                                </h4>
+                                <p>@blog.Description</p>
+                                <a class="btn btn-theme border btn-md" href="@Url.Action("Detail", "Blog", new { slug = blog.Slug })">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Item -->
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Blog Area -->

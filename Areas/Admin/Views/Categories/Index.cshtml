@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Asp_Corporative.Models.Category>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_AdminLayout";
+}
+
+<h1>Siyahı</h1>
+
+<p>
+    <a asp-action="Create">İndi yarat</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @(item.Status == 1 ? "Aktive" : "Passiv")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Redaktə</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detallar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,117 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Core" Version="1.6.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\Uploads\OfferVideos\" />
+    <Folder Include="wwwroot\Uploads\TeamPdfs\" />
+    <Folder Include="wwwroot\Uploads\ServicePdfs\" />
+    <Folder Include="wwwroot\Uploads\SettingImages\" />
+    <Folder Include="wwwroot\Uploads\BlogImages\" />
+    <Folder Include="wwwroot\Uploads\AboutIcons\" />
+    <Folder Include="wwwroot\Uploads\CustomerImages\" />
+    <Folder Include="wwwroot\Uploads\IntentionImages\" />
+    <Folder Include="wwwroot\Uploads\TeamImages\" />
+    <Folder Include="wwwroot\Uploads\SliderImages\" />
+    <Folder Include="wwwroot\Uploads\ServiceLogos\" />
+    <Folder Include="wwwroot\Uploads\ServiceImages\" />
+    <Folder Include="wwwroot\Uploads\PortfolioImages\" />
+    <Folder Include="wwwroot\Uploads\OfferImages\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\frontend\css\animate.css" />
+    <None Include="wwwroot\frontend\css\bootsnav.css" />
+    <None Include="wwwroot\frontend\css\bootstrap.min.css" />
+    <None Include="wwwroot\frontend\css\flaticon-set.css" />
+    <None Include="wwwroot\frontend\css\font-awesome.min.css" />
+    <None Include="wwwroot\frontend\css\magnific-popup.css" />
+    <None Include="wwwroot\frontend\css\owl.carousel.min.css" />
+    <None Include="wwwroot\frontend\css\owl.theme.default.min.css" />
+    <None Include="wwwroot\frontend\css\plugins.min.css" />
+    <None Include="wwwroot\frontend\css\responsive.css" />
+    <None Include="wwwroot\frontend\fonts\fa-brands-400.eot" />
+    <None Include="wwwroot\frontend\fonts\fa-brands-400.ttf" />
+    <None Include="wwwroot\frontend\fonts\fa-brands-400.woff" />
+    <None Include="wwwroot\frontend\fonts\fa-brands-400.woff2" />
+    <None Include="wwwroot\frontend\fonts\fa-regular-400.eot" />
+    <None Include="wwwroot\frontend\fonts\fa-regular-400.ttf" />
+    <None Include="wwwroot\frontend\fonts\fa-regular-400.woff" />
+    <None Include="wwwroot\frontend\fonts\fa-regular-400.woff2" />
+    <None Include="wwwroot\frontend\fonts\fa-solid-900.eot" />
+    <None Include="wwwroot\frontend\fonts\fa-solid-900.ttf" />
+    <None Include="wwwroot\frontend\fonts\fa-solid-900.woff" />
+    <None Include="wwwroot\frontend\fonts\fa-solid-900.woff2" />
+    <None Include="wwwroot\frontend\fonts\Flaticon.ttf" />
+    <None Include="wwwroot\frontend\fonts\Flaticon.woff" />
+    <None Include="wwwroot\frontend\fonts\Flaticon.woff2" />
+    <None Include="wwwroot\frontend\img\100x100.png" />
+    <None Include="wwwroot\frontend\img\1500x700.png" />
+    <None Include="wwwroot\frontend\img\150x80.png" />
+    <None Include="wwwroot\frontend\img\2440x1578.png" />
+    <None Include="wwwroot\frontend\img\600x700.png" />
+    <None Include="wwwroot\frontend\img\600x800.png" />
+    <None Include="wwwroot\frontend\img\800x600.png" />
+    <None Include="wwwroot\frontend\img\800x700.png" />
+    <None Include="wwwroot\frontend\img\800x800.png" />
+    <None Include="wwwroot\frontend\img\ajax-loader.gif" />
+    <None Include="wwwroot\frontend\img\en.gif" />
+    <None Include="wwwroot\frontend\img\error.gif" />
+    <None Include="wwwroot\frontend\img\es.gif" />
+    <None Include="wwwroot\frontend\img\favicon.png" />
+    <None Include="wwwroot\frontend\img\fr.gif" />
+    <None Include="wwwroot\frontend\img\logo-light.png" />
+    <None Include="wwwroot\frontend\img\logo.png" />
+    <None Include="wwwroot\frontend\img\not-found.svg" />
+    <None Include="wwwroot\frontend\img\preloader.gif" />
+    <None Include="wwwroot\frontend\img\preloader.svg" />
+    <None Include="wwwroot\frontend\img\shape.svg" />
+    <None Include="wwwroot\frontend\img\side-bg.svg" />
+    <None Include="wwwroot\frontend\img\signature.png" />
+    <None Include="wwwroot\frontend\img\success.gif" />
+    <None Include="wwwroot\frontend\js\bootsnav.js" />
+    <None Include="wwwroot\frontend\js\bootstrap.min.js" />
+    <None Include="wwwroot\frontend\js\Chart.min.js" />
+    <None Include="wwwroot\frontend\js\count-to.js" />
+    <None Include="wwwroot\frontend\js\custom-chart.js" />
+    <None Include="wwwroot\frontend\js\equal-height.min.js" />
+    <None Include="wwwroot\frontend\js\html5\html5shiv.min.js" />
+    <None Include="wwwroot\frontend\js\html5\respond.min.js" />
+    <None Include="wwwroot\frontend\js\imagesloaded.pkgd.min.js" />
+    <None Include="wwwroot\frontend\js\isotope.pkgd.min.js" />
+    <None Include="wwwroot\frontend\js\jquery-1.12.4.min.js" />
+    <None Include="wwwroot\frontend\js\jquery.appear.js" />
+    <None Include="wwwroot\frontend\js\jquery.easing.min.js" />
+    <None Include="wwwroot\frontend\js\jquery.magnific-popup.min.js" />
+    <None Include="wwwroot\frontend\js\jquery.nice-select.min.js" />
+    <None Include="wwwroot\frontend\js\main.js" />
+    <None Include="wwwroot\frontend\js\modernizr.custom.13711.js" />
+    <None Include="wwwroot\frontend\js\owl.carousel.min.js" />
+    <None Include="wwwroot\frontend\js\plugins.min.js" />
+    <None Include="wwwroot\frontend\js\progress-bar.min.js" />
+    <None Include="wwwroot\frontend\js\wow.min.js" />
+    <None Include="wwwroot\frontend\js\YTPlayer.min.js" />
+    <None Include="wwwroot\frontend\mail\contact.php" />
+    <None Include="wwwroot\frontend\style.css" />
+  </ItemGroup>
+
+</Project>

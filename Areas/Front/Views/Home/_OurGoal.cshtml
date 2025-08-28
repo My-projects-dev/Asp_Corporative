@@ -1,0 +1,26 @@
+﻿@model List<Intention>
+
+<!-- Start Our Goal -->
+<div class="our-goal-area default-padding top-border">
+    <div class="container">
+        <div class="row">
+            <div class="goal-items goal-carousel owl-carousel owl-theme">
+                @foreach (var goal in Model)
+                {
+                    <!-- Single Item -->
+                    <div class="item">
+                        <div class="col-md-6 thumb">
+                            <img src="@Url.Content("~/Uploads/IntentionImages/" + goal.Image)" alt="@goal.Title" height="500px">
+                        </div>
+                        <div class="col-md-6 info">
+                            <h2>@goal.Title</h2>
+                            <p>@Html.Raw(goal.Content)</p>
+                        </div>
+                    </div>
+                    <!-- End Single Item -->
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Our Goal -->

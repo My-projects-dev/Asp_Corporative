@@ -1,0 +1,75 @@
+﻿@model Asp_Corporative.ViewModel.ServiceViewModel
+
+<!-- Start Testimonials -->
+<div class="testimonials-area default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 testimonial-box text-center">
+                <div class="heading">
+                    <h2>Customer Review</h2>
+                </div>
+                <div class="testimonial-items">
+                    <div class="carousel slide" data-ride="carousel" data-interval="500000" id="testimonial-carousel">
+                        <div class="carousel-inner">
+                            @foreach (var review in Model.Reviews)
+                            {
+                                <div class="item @(review == Model.Reviews.First() ? "active" : "")">
+                                    <p>@Html.Raw(review.Content)</p>
+                                    <h4>@review.Fullname</h4>
+                                    <span>@review.Profession</span>
+                                </div>
+                            }
+                        </div>
+                        <!-- End Carousel Content -->
+                        <!-- Carousel Indicators -->
+                        <ol class="carousel-indicators">
+                            @for (int i = 0; i < Model.Reviews.Count; i++)
+                            {
+                                var review = Model.Reviews[i];
+                                <li data-target="#testimonial-carousel" data-slide-to="@i"
+                                    class="@(i == 0 ? "active" : "")">
+                                    <img src="~/Uploads/CustomerImages/@review.Image" alt="@review.Fullname" />
+                                </li>
+                            }
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <!-- Start Faq -->
+            <div class="col-md-6 faq-area">
+                <div class="heading">
+                    <h2>Answer & Questions</h2>
+                </div>
+                <div class="acd-items acd-arrow">
+                    <div class="panel-group symb" id="accordion">
+                        @for (int i = 0; i < Model.Faqs.Count; i++)
+                        {
+                            var faq = Model.Faqs[i];
+                            var collapseId = "ac" + i;
+
+                            <!-- Single Item -->
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion" href="#@collapseId"
+                                           class="@(i == 0 ? "" : "collapsed")">
+                                            @faq.Question
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="@collapseId" class="panel-collapse collapse @(i == 0 ? "in" : "")">
+                                    <div class="panel-body">
+                                        <p>@faq.Answer</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single Item -->
+                        }
+                    </div>
+                </div>
+            </div>
+            <!-- End Faq -->
+        </div>
+    </div>
+</div>
+<!-- End Testimonials -->

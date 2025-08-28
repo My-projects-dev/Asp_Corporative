@@ -1,0 +1,140 @@
+﻿@using Asp_Corporative.Utilities
+@inject Helper Helper
+
+@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!-- Start Header Top
+============================================= -->
+<div class="top-bar-area inline inc-border">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 address-info text-left">
+                <div class="info box">
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>
+                                @Helper.Setting("location")
+                            </p>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope-open"></i>
+                            <p>
+                                @Helper.Setting("email")
+                            </p>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <p>
+                                @Helper.Setting("phone")
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-5 info-right">
+                <div class="item-flex border-less">
+                    <div class="social">
+                        <ul>
+                            <li>
+                                <a href="@Helper.Setting("facebook")"><i class="fab fa-facebook-f"></i></a>
+                            </li>
+                            <li>
+                                <a href="@Helper.Setting("twitter")"><i class="fab fa-twitter"></i></a>
+
+                            </li>
+                            <li>
+                                <a href="@Helper.Setting("pinterest")"><i class="fab fa-pinterest"></i></a>
+                            </li>
+                            <li>
+                                <a href="@Helper.Setting("google")"><i class="fab fa-google-plus-g"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Header Top -->
+<!-- Header
+============================================= -->
+<header id="home">
+
+    <!-- Start Navigation -->
+    <nav class="navbar navbar-default active-border-top attr-border navbar-sticky bootsnav">
+
+        <!-- Start Top Search -->
+        <div class="container">
+            <div class="row">
+                <div class="top-search">
+                    <div class="input-group">
+                        <form action="#">
+                            <input type="text" name="text" class="form-control" placeholder="Search">
+                            <button type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Top Search -->
+
+        <div class="container">
+
+            <!-- Start Atribute Navigation -->
+            <div class="attr-nav">
+                <ul>
+                    <li class="side-menu"><a href="#"><i class="fa fa-bars"></i></a></li>
+                </ul>
+            </div>
+            <!-- End Atribute Navigation -->
+            <!-- Start Header Navigation -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" asp-area="Front" asp-controller="Home" asp-action="Index">
+                    <img src="~/frontend/img/logo.png" class="logo" alt="Logo">
+                </a>
+            </div>
+            <!-- End Header Navigation -->
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="navbar-menu">
+                <ul class="nav navbar-nav navbar-right" data-in="#" data-out="#">
+                    <li class="@(currentController == "Home" && currentAction == "Index" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="@(currentController == "About" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="About" asp-action="Index">About</a>
+                    </li>
+                    <li class="@(currentController == "Portfolio" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Portfolio" asp-action="Index">Portfolio</a>
+                    </li>
+                    <li class="@(currentController == "Service" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Service" asp-action="Index">Services</a>
+                    </li>
+                    <li class="@(currentController == "Team" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Team" asp-action="Index">Team</a>
+                    </li>
+                    <li class="@(currentController == "Blog" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Blog" asp-action="Index">Blog</a>
+                    </li>
+                    <li class="@(currentController == "Contact" ? "active" : "")">
+                        <a asp-area="Front" asp-controller="Contact" asp-action="Index">Contact</a>
+                    </li>
+                </ul>
+            </div><!-- /.navbar-collapse -->
+        </div>
+
+        <partial name="_Sidebar" />
+
+    </nav>
+    <!-- End Navigation -->
+
+</header>
+<!-- End Header -->

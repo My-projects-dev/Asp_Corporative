@@ -1,0 +1,153 @@
+﻿@using Asp_Corporative.Utilities
+@inject Helper Helper
+@model Comment
+
+
+@{
+    ViewData["Title"] = "Contact";
+    Layout = "~/Areas/Front/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Start Site Title -->
+<div class="site-title-area text-center shadow dark bg-fixed text-light"
+     style="background-image: url('@Url.Content("~/frontend/img/2440x1578.png")');">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Contact Us</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Site Title -->
+<!-- Start Breadcrumb -->
+<div class="breadcrumb-area text-center bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="breadcrumb">
+                    <li><a href="@Url.Action("Index", "Home", new { area = "Front" })"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="active">Contact</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Breadcrumb -->
+<!-- Start Contact Info -->
+<div class="contact-list-area text-center">
+    <div class="container">
+        <div class="row">
+            <div class="contact-info">
+                <div class="col-md-4 col-sm-4 single">
+                    <div class="item">
+                        <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="info">
+                            <h4>Call Us</h4>
+                            <span>@Helper.Setting("Phone")</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 single">
+                    <div class="item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info">
+                            <h4>Address</h4>
+                            <span>@Helper.Setting("address")</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 single">
+                    <div class="item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info">
+                            <h4>Email Us</h4>
+                            <span>@Helper.Setting("email")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Contact Info -->
+<!-- Start Contact Form -->
+<div class="contact-area bg-gray default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 col-md-offset-5 contact-form">
+                <div class="info">
+                    <h2>Let's talk about your idea</h2>
+                    <p>
+                        Our next drew much you with rank. Tore many held age hold rose than our. She is literature
+                        sentiments any contrasted. Set aware joy sense young now tears china shy.
+                    </p>
+
+                    <form asp-area="Front" asp-action="Index" asp-controller="Contact" class="contact-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <input class="form-control" id="Name" asp-for="Name" placeholder="Name" type="text" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input class="form-control" id="Email" asp-for="Email" placeholder="Email*" type="email" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input class="form-control" id="Phone" asp-for="Phone" placeholder="Phone" type="tel" />
+                                    <span asp-validation-for="Phone" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="form-group comments">
+                                    <textarea asp-for="CommentText" class="form-control" placeholder="Tell Us About Project *"></textarea>
+                                    <span asp-validation-for="CommentText" class="text-danger"></span>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="row">
+                                <button type="submit" name="submit" id="submit">
+                                    Send Message <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Alert Message -->
+                    <div class="col-md-12 alert-notification">
+                        @if (TempData["Error"] != null) {
+                            <div id="message" class="alert-msg text-danger">
+                                @TempData["Error"]
+                            </div>
+                        }
+                        @if (TempData["Success"] != null) {
+                            <div id="message" class="alert-msg text-success">
+                                @TempData["Success"]
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Contact Form -->
+@section Scripts {
+    <partial name="_HomeScripts" />
+}

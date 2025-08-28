@@ -1,0 +1,41 @@
+﻿@model Chart
+
+<!-- Start Chart Box -->
+<div class="chart-area default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 default info">
+                <h2>@Model?.Title</h2>
+                <p> @Html.Raw(Model?.Content)</p>
+                <div class="fun-facts">
+                    <div class="row">
+                        <div class="col-md-4 item">
+                            <div class="fun-fact">
+                                <div class="timer" data-to="@Model?.Location" data-speed="5000">@Model?.Location</div>
+                                <span class="medium">Global Locations</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 item">
+                            <div class="fun-fact">
+                                <div class="timer" data-to="@Model?.Consultant" data-speed="5000">@Model?.Consultant</div>
+                                <span class="medium">Consultants</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 item">
+                            <div class="fun-fact">
+                                <div class="timer" data-to="@Model?.Project" data-speed="5000">@Model?.Project</div>
+                                <span class="medium">Successfull Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="lineChart">
+                    <canvas id="lineChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Chart Box -->

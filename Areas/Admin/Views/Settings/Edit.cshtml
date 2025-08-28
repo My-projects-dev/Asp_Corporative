@@ -1,0 +1,56 @@
+﻿@model Asp_Corporative.Models.Setting
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "_AdminLayout";
+}
+
+<h1>Redaktə</h1>
+
+<h4>Parametr</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @if (@Model.Image !=null) {
+            <img src="/Uploads/SettingImages/@Model.Image" alt="@Model.Key" width="300" class="mb-2" />
+        }
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="SettingImage" class="control-label"></label>
+                <input asp-for="SettingImage" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="SettingImage" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Key" class="control-label"></label>
+                <input asp-for="Key" class="form-control" />
+                <span asp-validation-for="Key" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Value" class="control-label"></label>
+                <input asp-for="Value" class="form-control" />
+                <span asp-validation-for="Value" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <div>
+                    <input type="radio" asp-for="Status" value="1" /> Aktiv
+                    <input type="radio" asp-for="Status" value="0" class="ml-2" /> Passiv
+                </div>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Dəyiş" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Siyahıya geri dön</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

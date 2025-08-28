@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Asp_Corporative.Models.Team>
+
+
+
+@{
+    ViewData["Title"] = "Team Members";
+    Layout = "~/Areas/Front/Views/Shared/_Layout.cshtml";
+
+}
+
+<!-- Site Title -->
+<div class="site-title-area text-center shadow dark bg-fixed text-light"
+     style="background-image: url('@Url.Content("~/frontend/img/2440x1578.png")');">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Team Members</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Site Title -->
+<!-- Start Breadcrumb -->
+<div class="breadcrumb-area text-center bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="breadcrumb">
+                    <li><a href="@Url.Action("Index", "Home", new { area = "Front" })"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="active">Team</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Breadcrumb -->
+<!-- Start Team -->
+<div class="team-area carousel-shadow default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="team-items team-carousel owl-carousel owl-theme text-center">
+                    @foreach (var team in Model)
+                    {
+                        <!-- Single Item -->
+                        <div class="item">
+                            <div class="thumb">
+                                <div class="top-img">
+                                    <a href="@Url.Action("Detail", "Team", new { slug = team.Slug, area = "Front" })">
+                                        <img src="@Url.Content("~/Uploads/TeamImages/" + team.Image)"
+                                             alt="@team.Name @team.Surname" height="300" />
+                                    </a>
+                                </div>
+                                <div class="overlay">
+                                    <ul>
+                                        <li class="facebook"><a href="@team.Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li class="twitter"><a href="@team.Twitter"><i class="fab fa-twitter"></i></a></li>
+                                        <li class="pinterest"><a href="@team.Twitter"><i class="fab fa-pinterest"></i></a></li>
+                                        <li class="google-plus"><a href="@team.Email"><i class="fab fa-google-plus-g"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="overlay">
+                                    <h4>@team.Name @team.Surname</h4>
+                                </div>
+                                <span><strong>@team.Profession</strong></span>
+                                <p>@team.Description</p>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Team -->

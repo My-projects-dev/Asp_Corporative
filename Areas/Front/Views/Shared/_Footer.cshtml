@@ -1,0 +1,39 @@
+﻿@using Asp_Corporative.Utilities
+@inject Helper Helper
+
+<!-- Start Footer
+============================================= -->
+<footer class="bg-dark text-light">
+    <div class="container">
+        <div class="row">
+
+            <div class="f-items default-padding">
+
+                <!-- Single Item -->
+                <div class="col-md-4 item">
+                    <div class="f-item about">
+                        <img src="/frontend/img/logo-light.png" alt="Logo">
+                        <p>
+                            @Helper.Setting("address")
+                        </p>
+                        <ul>
+                            <li>
+                                <span>Office Hours: </span> @Helper.Setting("Office hours")
+                            </li>
+                            <li>
+                                <span>Email: </span> <a href="@Helper.Setting("email")">@Helper.Setting("email")</a>
+                            </li>
+                        </ul>
+                        <h2><i class="fas fa-phone"></i> @Helper.Setting("phone")</h2>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                @await Component.InvokeAsync("Footer")
+                <!-- End Single Item -->
+                
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- End Footer -->
